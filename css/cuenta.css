@@ -1,0 +1,21 @@
+/* COTA · pantalla de acceso. La app queda oculta hasta que hay sesión. */
+html.sin-sesion #app{display:none}
+
+.puerta{
+  position:relative;z-index:1;
+  min-height:100dvh;width:min(100%,424px);margin-inline:auto;
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:16px;
+  padding:calc(var(--safe-t) + 24px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);
+}
+.puerta-marca{display:flex;align-items:center;gap:10px}
+.puerta-marca img{width:36px;height:36px;border-radius:9px;flex:none}
+.puerta-marca b{font:700 40px/1 var(--f-disp);letter-spacing:-.02em}
+.puerta .panel-b{padding-top:16px}
+.puerta .btn{width:100%;justify-content:center}
+.puerta-google[hidden]{display:none}
+.puerta-google .btn svg{flex:none}
+.puerta-o{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted,inherit);opacity:.8}
+.puerta-o::before,.puerta-o::after{content:"";flex:1;height:1px;background:var(--line)}
+.puerta-enlaces{display:flex;flex-wrap:wrap;gap:4px}
+.puerta-enlaces .btn{width:auto;flex:1 1 auto}
+.puerta-legal{justify-self:center;font-size:13px;color:inherit;opacity:.8}

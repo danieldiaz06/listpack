@@ -1,0 +1,9 @@
+# Local Netlify folder
+.netlify
+
+.vercel
+
+# Windows / editores
+Thumbs.db
+desktop.ini
+.vscode/
