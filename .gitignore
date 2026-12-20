@@ -7,3 +7,6 @@
 Thumbs.db
 desktop.ini
 .vscode/
+
+# Notas internas (solo en local)
+PRODUCT.md

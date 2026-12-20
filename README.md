@@ -1,61 +1,51 @@
 <p align="center">
-  <img src="icons/icon-192.png" width="96" alt="ListPack icon">
+  <img src="icons/icon-192.png" width="96" alt="Icono de ListPack">
 </p>
 
 <h1 align="center">ListPack</h1>
 
 <p align="center">
-  Gear lists for the mountains, by weight. An installable web app (PWA) for iPhone and desktop.<br>
+  Listas de material de montaña por peso. Una web app instalable (PWA) para iPhone y ordenador.<br>
   <a href="https://listpack.vercel.app"><b>listpack.vercel.app</b></a>
 </p>
 
-<p align="center">
-  <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-5a0fc8">
-  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-auth%20%26%20sync-3ecf8e?logo=supabase&logoColor=white">
-  <img alt="Vercel" src="https://img.shields.io/badge/hosted%20on-Vercel-000?logo=vercel">
-</p>
-
-<p align="center"><a href="README.es.md">Leer en español</a></p>
+<p align="center"><a href="README.en.md">Read in English</a></p>
 
 <p align="center"><img src="docs/login.png" width="560" alt="ListPack"></p>
 
-## What it does
+## Qué hace
 
-ListPack helps me pack before each outing. It separates **base weight**, **consumables** and
-**worn clothing**, keeps an inventory of my gear, and has a *backpack mode* to tick things off
-while packing. It is what remained of a bigger planner I had built, cut down to the parts I
-actually use.
+ListPack me ayuda a preparar la mochila antes de cada salida. Separa **peso base**,
+**consumibles** y **ropa puesta**, guarda el inventario del material y tiene un *modo mochila*
+para ir marcando lo que metes. Es lo que quedó de un planificador más grande que hice, reducido
+a lo que uso de verdad.
 
-- **Gear** (`#/material`): lists, inventory and backpack mode (home screen).
-- **Weather** (`#/meteo`): the forecast for the outing.
-- **Settings** (`#/ajustes`): account, backup and theme.
+- **Material** (`#/material`): listas, inventario y modo mochila (pantalla de inicio).
+- **Meteo** (`#/meteo`): el tiempo para la salida.
+- **Ajustes** (`#/ajustes`): cuenta, copia de seguridad y tema.
 
-## How it's built
+## Cómo está hecha
 
-- **No build step**: a static site (`app.html`, `css/`, `js/`), with the app logic in a
-  pre-built bundle (`js/app.js`).
-- **Account and sync** with Supabase (`js/cuenta.js`): Google or email sign-in. Data lives on the
-  device and in the account; a temporary network or Supabase outage never locks the app.
-- **Feels native when installed** (`js/native.js`): standalone display, safe areas, no
-  rubber-band scrolling, iOS home screen icons.
-- **Offline**: a service worker (`sw.js`) uses the network first and falls back to the cache only
-  without a connection, so updates arrive immediately.
-- **Privacy**: no analytics or trackers; the [privacy policy](privacidad.html) explains what is stored.
-- **Design**: pine green (`#12392C`) with a broom-yellow accent (`#D8F24A`), Big Shoulders and
-  Hanken Grotesk, self-hosted in `fonts/`.
+- **Sin compilación**: un sitio estático (`app.html`, `css/`, `js/`) con la lógica en un bundle
+  ya compilado (`js/app.js`).
+- **Cuenta y sincronización** con Supabase (`js/cuenta.js`): Google o correo. Los datos están en
+  el dispositivo y en la cuenta; un fallo de red o de Supabase nunca bloquea la app.
+- **Se siente nativa al instalarla** (`js/native.js`): pantalla completa, zonas seguras, sin
+  rebote al desplazar, iconos para la pantalla de inicio del iPhone.
+- **Sin conexión**: el service worker (`sw.js`) usa primero la red y solo tira de la caché sin
+  conexión, así las novedades llegan al momento.
+- **Privacidad**: sin analíticas ni rastreadores; la [política de privacidad](privacidad.html)
+  explica qué se guarda.
+- **Diseño**: verde pinar (`#12392C`) con acento piorno (`#D8F24A`), Big Shoulders y Hanken
+  Grotesk alojadas en `fonts/`.
 
-## Run it locally
+## Probarla en local
 
-Any static server works:
+Vale cualquier servidor estático: `npx serve .` o `python -m http.server`. Al publicar cambios,
+sube la versión de la caché en `sw.js` (`listpack-vN`).
 
-```bash
-npx serve .        # or: python -m http.server
-```
+## Cómo se hizo
 
-When publishing changes, bump the cache version in `sw.js` (`listpack-vN`).
-
-## How it was made
-
-Built with **AI pair programming** ([Claude Code](https://claude.com/claude-code)) for my own
-trips: I defined what to keep from the old planner and how it should feel on the phone, and
-the AI wrote most of the code.
+Hecha con **programación en pareja con IA** ([Claude Code](https://claude.com/claude-code)) para
+mis salidas: yo decidí qué conservar del planificador antiguo y cómo debía sentirse en el móvil,
+y la IA escribió la mayor parte del código.
