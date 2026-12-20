@@ -1,4 +1,4 @@
-const V = "listpack-v11";
+const V = "listpack-v12";
 const CORE = ["./", "index.html", "app.html", "css/styles.css", "css/cuenta.css", "js/native.js", "js/cuenta.js", "js/app.js", "fonts/big-shoulders-latin-wght-normal.woff2", "fonts/hanken-grotesk-latin-wght-normal.woff2", "vendor/supabase/supabase.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
