@@ -5,7 +5,7 @@
 <h1 align="center">ListPack</h1>
 
 <p align="center">
-  Listas de material de montaña por peso. Una web app instalable (PWA) para iPhone y ordenador.<br>
+  Listas de material de montaña por peso. Una web app instalable (PWA) para iPhone, Android, Linux y Windows.<br>
   <a href="https://listpack.vercel.app"><b>listpack.vercel.app</b></a>
 </p>
 
@@ -24,6 +24,18 @@ a lo que uso de verdad.
 - **Meteo** (`#/meteo`): el tiempo para la salida.
 - **Ajustes** (`#/ajustes`): cuenta, copia de seguridad y tema.
 
+## Instalar
+
+En el navegador: iPhone (Safari), Compartir → **Añadir a pantalla de inicio**; Chrome o Edge, el icono de instalar.
+
+**App para Android:** [descarga ListPack.apk](https://github.com/danieldiaz06/listpack/releases/latest/download/ListPack.apk) (Android 8 o posterior) y ábrela. Abre esta misma web a pantalla
+completa con el Chrome del móvil, así que pesa muy poco y comparte la cuenta y los datos con él.
+
+**Linux:** [descarga ListPack-linux.sh](https://github.com/danieldiaz06/listpack/releases/latest/download/ListPack-linux.sh) y ejecuta `bash ListPack-linux.sh`. La añade al menú de apps en su propia ventana,
+con Chrome, Chromium, Brave, Edge o Vivaldi; con otro navegador se abre en una pestaña. Se quita con `bash ListPack-linux.sh desinstalar`.
+
+En todos los sitios se actualiza sola: siempre se abre la última versión de la web.
+
 ## Cómo está hecha
 
 - **Sin compilación**: un sitio estático (`app.html`, `css/`, `js/`) con la lógica en un bundle
@@ -38,6 +50,8 @@ a lo que uso de verdad.
   explica qué se guarda.
 - **Diseño**: verde pinar (`#12392C`) con acento piorno (`#D8F24A`), Big Shoulders y Hanken
   Grotesk alojadas en `fonts/`.
+- **Android y Linux**: una [Trusted Web Activity](https://developer.android.com/develop/ui/views/layout/webapps/trusted-web-activities)
+  en [`android/`](android) y un script en [`linux/`](linux), sin copiar la web dentro.
 
 ## Probarla en local
 
