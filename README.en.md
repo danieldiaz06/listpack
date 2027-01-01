@@ -37,9 +37,6 @@ In the browser: iPhone (Safari), Share → **Add to Home Screen**; Chrome or Edg
 **Android app:** [download ListPack.apk](https://github.com/danieldiaz06/listpack/releases/latest/download/ListPack.apk) (Android 8 or later). It opens this same web app full screen with the phone's
 Chrome, so it is tiny and shares the account and data with it.
 
-**Linux:** [download ListPack-linux.sh](https://github.com/danieldiaz06/listpack/releases/latest/download/ListPack-linux.sh) and run `bash ListPack-linux.sh`. It adds the app to the menu in its own window,
-using Chrome, Chromium, Brave, Edge or Vivaldi; other browsers open it in a tab. Remove it with `bash ListPack-linux.sh desinstalar`.
-
 It updates itself everywhere: you always get the latest version of the web app.
 
 ## How it's built
@@ -55,7 +52,7 @@ It updates itself everywhere: you always get the latest version of the web app.
 - **Privacy**: no analytics or trackers; the [privacy policy](privacidad.html) explains what is stored.
 - **Design**: pine green (`#12392C`) with a broom-yellow accent (`#D8F24A`), Big Shoulders and
   Hanken Grotesk, self-hosted in `fonts/`.
-- **Android and Linux**: a Trusted Web Activity in [`android/`](android) and a script in [`linux/`](linux); the web app is not bundled.
+- **Android**: a Trusted Web Activity in [`android/`](android); the web app is not bundled.
 
 ## Run it locally
 
